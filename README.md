@@ -6,6 +6,12 @@ The interactive HTML5 App of [JGiven](https://jgiven.org).
 
 Uses the power of AngularJS, Foundation, and Font Awesome
 
+## Search
+
+Use double quotes to keep words together. For example, `"order placed" shipping`
+finds scenarios containing both the phrase `order placed` and the term `shipping`.
+Without quotes the words can match separately.
+
 ## Build
 
 ```
