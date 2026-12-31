@@ -61,4 +61,25 @@ test.describe("Search", () => {
         await expect(page.locator(".scenario").first()).toBeVisible();
         await expect(page.locator("h4").filter({ hasText: "Loading" })).toBeHidden();
     });
+
+    test("SR-07 quoted phrases can be combined with other search terms", async ({ page }) => {
+        const search = page.locator("#nav-search");
+        await search.fill('"GOLDEN search" "keyword here" searchable');
+        await search.press("Enter");
+        await expectScenarioCount(page, 1);
+        await expect(page.locator(".scenario-title")).toContainText(/golden search keyword here/i);
+    });
+
+    test("SR-08 quotes require consecutive words", async ({ page }) => {
+        const search = page.locator("#nav-search");
+        await search.fill("golden keyword");
+        await search.press("Enter");
+        await expectScenarioCount(page, 1);
+
+        await search.fill('"golden keyword"');
+        await search.press("Enter");
+        await expect(page.locator("h3.description")).toContainText('"golden keyword"');
+        await expect(page.locator("h4").filter({ hasText: "Loading" })).toBeHidden();
+        await expectScenarioCount(page, 0);
+    });
 });

@@ -9,11 +9,11 @@ export default function SearchService(dataService) {
   'use strict';
 
   function findScenarios(searchString) {
-    var searchStrings = searchString.split(" ");
+    var searchStrings = searchString.match(/"[^"]*"|\S+/g) || [];
     console.log("Searching for " + searchStrings);
 
     var regexps = _.map(searchStrings, function (x) {
-      return new RegExp(x, "i");
+      return new RegExp(x.replace(/^"(.*)"$/, "$1"), "i");
     });
 
     return sortByDescription(_.filter(dataService.getAllScenarios(), function (x) {

@@ -3,8 +3,8 @@ import { getAllScenarios } from "./dataService";
 import { getTagName, sortByDescription } from "../util/format";
 
 export function findScenarios(searchString: string): Scenario[] {
-    const searchStrings = searchString.split(" ");
-    const regexps = searchStrings.map(x => new RegExp(x, "i"));
+    const searchStrings = searchString.match(/"[^"]*"|\S+/g) ?? [];
+    const regexps = searchStrings.map(x => new RegExp(x.replace(/^"(.*)"$/, "$1"), "i"));
 
     return sortByDescription(
         getAllScenarios().filter(scenario => scenarioMatchesAll(scenario, regexps))
